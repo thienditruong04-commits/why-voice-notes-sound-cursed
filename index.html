@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Why Do Voice Notes Ruin Your Voice?</title>
+  <style>
+    :root {
+      --bg: #fff6e5;
+      --card: #ffffff;
+      --ink: #171723;
+      --muted: #57556b;
+      --pink: #ff6b9d;
+      --yellow: #ffd43b;
+      --cyan: #22d3ee;
+      --lime: #69db7c;
+      --purple: #9775fa;
+      --b: 3px solid #171723;
+      --s: 6px 6px 0 #171723;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Fredoka", ui-rounded, Quicksand, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, #ffc9de 0%, transparent 28%),
+        radial-gradient(circle at 92% 16%, #99e9f2 0%, transparent 30%),
+        radial-gradient(circle at 82% 84%, #ffec99 0%, transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+    }
+
+    .top-line {
+      position: fixed; top: 0; left: 0; width: 100%; height: 9px;
+      background: rgba(23, 23, 35, 0.1); z-index: 60;
+    }
+    .top-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--cyan), var(--lime));
+    }
+
+    .wrap {
+      max-width: 820px; margin: 0 auto;
+      padding: 36px 18px 120px;
+      display: flex; flex-direction: column; gap: 26px;
+    }
+
+    .card {
+      background: var(--card); border: var(--b); border-radius: 26px;
+      padding: 26px; box-shadow: var(--s);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffe3ec 0%, #fff9db 52%, #e3fafc 100%);
+      padding: 34px 28px;
+    }
+
+    .sticker {
+      display: inline-block; background: var(--yellow); border: 2.5px solid var(--ink);
+      border-radius: 999px; padding: 4px 13px; font-size: 0.82rem; font-weight: 800;
+      transform: rotate(-1.5deg); margin-bottom: 12px;
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.06; }
+    h2 { margin: 0 0 8px; font-size: 1.52rem; line-height: 1.18; }
+    p { margin: 0 0 11px; }
+    .muted { color: var(--muted); }
+
+    .callout {
+      background: #f3f0ff; border: 2.5px solid var(--ink); border-radius: 18px;
+      padding: 13px 16px; font-weight: 700; margin: 12px 0;
+    }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .toc a {
+      text-decoration: none; color: var(--ink); background: #fff;
+      border: 2px solid var(--ink); border-radius: 999px; padding: 6px 13px;
+      font-size: 0.85rem; font-weight: 800;
+    }
+    .toc a:hover { background: var(--pink); color: #fff; }
+
+    .toy {
+      margin-top: 14px; background: #fffdf7; border: 2.5px solid var(--ink);
+      border-radius: 22px; padding: 18px;
+    }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+
+    .btn {
+      border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px 16px;
+      font-family: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      background: var(--yellow); color: var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn.pink { background: var(--pink); color: #fff; }
+    .btn.cyan { background: var(--cyan); }
+    .btn.lime { background: var(--lime); }
+    .btn.purple { background: var(--purple); color: #fff; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .sky-box {
+      position: relative; height: 210px; border: 2.5px solid var(--ink);
+      border-radius: 20px; overflow: hidden; margin-top: 12px;
+      background: linear-gradient(180deg, #e3fafc 0%, #fff0f6 100%);
+    }
+
+    .freq-bubble {
+      position: absolute; width: 76px; height: 76px; border-radius: 50%;
+      border: 2.5px solid var(--ink); background: #fff; font-weight: 900;
+      font-size: 0.82rem; display: grid; place-items: center; cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lineup { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+    .pick-card {
+      border: 2.5px solid var(--ink); border-radius: 18px; padding: 14px;
+      background: #fff; font-weight: 800; cursor: pointer; text-align: left;
+    }
+    .pick-card.right { background: var(--lime); }
+    .pick-card.wrong { background: #ffc9de; }
+
+    .badge-box {
+      background: var(--lime); border: var(--b); border-radius: 24px;
+      padding: 20px; font-weight: 900; font-size: 1.08rem; box-shadow: var(--s);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-line"><div class="top-fill" id="topFill"></div></div>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div class="sticker">NEW EXPLORABLE • 6–10 MIN PLAY</div>
+      <h1>Why does your voice sound so cursed in voice notes?</h1>
+      <p class="muted" style="margin-top:8px; font-size:1.04rem;">
+        In your head you sound like a cozy radio host. On WhatsApp or Discord you sound like a raccoon inside a tin can. Let’s blame skull physics, room echo, and your brain’s auto-tune.
+      </p>
+      <div class="callout">
+        Plot twist: Your friends aren’t hearing a "bad" voice—they’re just missing the subwoofer built into your jaw.
+      </div>
+      <div class="toc">
+        <a href="#v1">1. Skull Sub</a>
+        <a href="#v2">2. Room Roast</a>
+        <a href="#v3">3. Cringe Catcher</a>
+        <a href="#v4">4. Blind Lineup</a>
+      </div>
+    </section>
+
+    <section class="card" id="v1">
+      <div class="sticker" style="background:var(--cyan);">PHYSICS • BONE CONDUCTION</div>
+      <h2>Your jaw is a hidden bass booster</h2>
+      <p>
+        When you talk, sound leaves your mouth as <strong>air waves</strong>, sure—but vibrations also travel straight through your bones to your inner ear. Bones carry <strong>low frequencies</strong> way better than air.
+      </p>
+      <p>
+        The second you hit play on a recording, that free bass disappears. Suddenly your voice sounds thinner, higher, and weirdly nasal.
+      </p>
+      <div class="toy">
+        <strong>Game 1: Skull Sub Toggle (Hear the swap)</strong>
+        <div class="row">
+          <button class="btn purple" id="boneBtn">Bone Bass: ON (Inside head)</button>
+          <button class="btn cyan" id="pingVoiceBtn">Play "Heyyy" Test</button>
+          <span id="boneNote" style="font-weight:800;">Warm chesty mode</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="v2">
+      <div class="sticker" style="background:var(--pink); color:#fff;">ACOUSTICS + BIOLOGY • ROOM TRICK</div>
+      <h2>Phone mics record the walls too</h2>
+      <p>
+        Tiny capsules compress loud consonants, clip harsh highs, and bounce off bare bedroom walls. Meanwhile, <strong>expectation bias</strong> makes your brain judge recordings way harsher than live chats.
+      </p>
+      <div class="toy">
+        <strong>Game 2: Vibe Check Booth</strong>
+        <div class="row">
+          <button class="btn" data-vibe="bedroom">Bare Bedroom</button>
+          <button class="btn cyan" data-vibe="blanket">Pillow Fort</button>
+          <button class="btn pink" data-vibe="mic">Cheap Earbud Mic</button>
+        </div>
+        <div id="vibeOut" style="font-weight:800; margin-top:10px;">Tap a booth to test the damage.</div>
+      </div>
+    </section>
+
+    <section class="card" id="v3">
+      <div class="sticker" style="background:var(--lime);">ARCADE • 20s REFLEX</div>
+      <h2>Game 3: Cringe-Frequency Catcher</h2>
+      <p class="muted">Pop the <strong>2.5k–4kHz</strong> harsh-mic bubbles before they float off; skip the cozy bass ones!</p>
+      <div class="toy">
+        <div class="row" style="justify-content:space-between;">
+          <strong>Score: <span id="fScore">0</span> • Time: <span id="fTime">20s</span></strong>
+          <button class="btn lime" id="startFreqBtn">Start 20s Round</button>
+        </div>
+        <div class="sky-box" id="freqBox"></div>
+      </div>
+    </section>
+
+    <section class="card" id="v4">
+      <div class="sticker" style="background:var(--yellow);">FINALE • BLIND LINEUP</div>
+      <h2>Game 4: Spot the REAL voice-note culprit</h2>
+      <p>Four suspects claim to ruin your voice note. Pick the one that actually causes the biggest shift.</p>
+      <div class="toy">
+        <div class="lineup" id="suspects">
+          <button class="pick-card" data-real="1">Missing bone conduction + room bounce</button>
+          <button class="pick-card" data-real="0">Your vocal cords shrink on Bluetooth</button>
+          <button class="pick-card" data-real="0">Audio files delete your accent</button>
+          <button class="pick-card" data-real="0">AirPods invert pitch by 1 octave</button>
+        </div>
+        <div id="suspectMsg" style="font-weight:800; margin-top:10px;">Pick your prime suspect.</div>
+      </div>
+
+      <div class="badge-box" style="margin-top:18px;" id="finalCard">
+        Voice Lab Points: <span id="totalPts">0</span> • Status: <span id="rankTxt">Still recovering from a voice note</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const topFill = document.getElementById('topFill');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      topFill.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+    });
+
+    let pts = 0;
+    const ptsEl = document.getElementById('totalPts');
+    const rankEl = document.getElementById('rankTxt');
+    const addPts = n => {
+      pts += n;
+      ptsEl.textContent = String(pts);
+      if (pts >= 40) rankEl.textContent = 'Certified Voice-Note Survivor';
+      else if (pts >= 20) rankEl.textContent = 'Acoustic Detective';
+    };
+
+    let ctx = null;
+    function beep(freq, dur = 0.18, type = 'triangle') {
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + dur + 0.02);
+      } catch (_) {}
+    }
+
+    // Game 1
+    let boneOn = true;
+    const boneBtn = document.getElementById('boneBtn');
+    const boneNote = document.getElementById('boneNote');
+    boneBtn.onclick = () => {
+      boneOn = !boneOn;
+      boneBtn.textContent = boneOn ? 'Bone Bass: ON (Inside head)' : 'Bone Bass: OFF (Voice note)';
+      boneNote.textContent = boneOn ? 'Warm chesty mode' : 'Thin & exposed mode';
+      addPts(5);
+    };
+    document.getElementById('pingVoiceBtn').onclick = () => {
+      beep(boneOn ? 165 : 340, 0.22, boneOn ? 'sine' : 'sawtooth');
+    };
+
+    // Game 2
+    const vibeText = {
+      bedroom: 'Echo tails smear vowels—classic apartment voice note.',
+      blanket: 'Instant studio cheat code. Blankets eat reflections.',
+      mic: 'Tiny capsule boosts harshness; your brain panics.'
+    };
+    document.querySelectorAll('[data-vibe]').forEach(b => {
+      b.onclick = () => {
+        document.getElementById('vibeOut').textContent = vibeText[b.dataset.vibe];
+        beep(b.dataset.vibe === 'blanket' ? 520 : 280, 0.12);
+        addPts(5);
+      };
+    });
+
+    // Game 3
+    const freqBox = document.getElementById('freqBox');
+    const fScoreEl = document.getElementById('fScore');
+    const fTimeEl = document.getElementById('fTime');
+    let fTimer = null, fSpawn = null, fScore = 0;
+
+    function spawnFreq() {
+      const harsh = Math.random() < 0.6;
+      const el = document.createElement('button');
+      el.className = 'freq-bubble';
+      el.textContent = harsh ? '3.2kHz!' : '140Hz';
+      el.style.background = harsh ? '#ffec99' : '#d0ebff';
+      el.style.left = `${Math.random() * 80}%`;
+      el.style.top = `${Math.random() * 62}%`;
+      el.onclick = () => {
+        if (harsh) { fScore += 2; beep(880, 0.08); addPts(2); }
+        else { fScore = Math.max(0, fScore - 1); beep(190, 0.12, 'sawtooth'); }
+        fScoreEl.textContent = String(fScore);
+        el.remove();
+      };
+      freqBox.appendChild(el);
+      setTimeout(() => el.remove(), 1500);
+    }
+
+    document.getElementById('startFreqBtn').onclick = () => {
+      clearInterval(fTimer); clearInterval(fSpawn);
+      freqBox.innerHTML = ''; fScore = 0; fScoreEl.textContent = '0';
+      let left = 20; fTimeEl.textContent = '20s';
+      spawnFreq();
+      fSpawn = setInterval(spawnFreq, 540);
+      fTimer = setInterval(() => {
+        left -= 1; fTimeEl.textContent = `${left}s`;
+        if (left <= 0) {
+          clearInterval(fTimer); clearInterval(fSpawn);
+          freqBox.innerHTML = `<div style="padding:20px; font-weight:900;">GG! Caught ${fScore} pts of harsh mic fizz.</div>`;
+        }
+      }, 1000);
+    };
+
+    // Game 4
+    document.querySelectorAll('#suspects .pick-card').forEach(btn => {
+      btn.onclick = () => {
+        const ok = btn.dataset.real === '1';
+        btn.classList.add(ok ? 'right' : 'wrong');
+        document.getElementById('suspectMsg').textContent = ok
+          ? 'Bingo! Your skull was carrying half the mix the whole time.'
+          : 'Nah—try the one about bone conduction & room bounce.';
+        if (ok) addPts(20);
+      };
+    });
+  </script>
+</body>
+</html>
